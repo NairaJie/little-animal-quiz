@@ -1,5 +1,5 @@
 // script.js
-// The quiz logic and the four screens. All the words come from data.js.
+// The quiz logic and the four screens. All the words come from data-en.js and data-id.js.
 
 const screenIds = ["start-screen", "quiz-screen", "loading-screen", "result-screen"];
 const loadingTime = 2000; // in milliseconds, so 2 seconds
@@ -13,6 +13,36 @@ const confettiColors = ["#FF9CC2", "#8FE0CF", "#FFD968", "#CFB9FF"];
 
 // The question IDs in the order the user sees them. Animal and item questions take turns.
 const quizOrder = [1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15, 8];
+
+// ---------- Language ----------
+// These four hold the words of the chosen language. setLanguage() fills them.
+
+let uiText;
+let questions;
+let animals;
+let items;
+
+// "code" is "en" or "id", the official short names of the two languages.
+function setLanguage(code) {
+  const words = code === "id" ? indonesian : english;
+  uiText = words.uiText;
+  questions = words.questions;
+  animals = words.animals;
+  items = words.items;
+
+  document.documentElement.lang = code; // for screen readers and translators
+  document.title = uiText.title; // the name on the browser tab
+  document.getElementById("language-buttons").setAttribute("aria-label", uiText.languageLabel);
+  document.getElementById("english-button").setAttribute("aria-pressed", code === "en");
+  document.getElementById("indonesian-button").setAttribute("aria-pressed", code === "id");
+
+  fillFixedText();
+}
+
+// Starts in Indonesian when the browser of the visitor is set to Indonesian.
+function findFirstLanguage() {
+  return navigator.language.toLowerCase().startsWith("id") ? "id" : "en";
+}
 
 // ---------- What the quiz remembers ----------
 // startQuiz() resets all of these.
@@ -60,7 +90,7 @@ function findQuestion(id) {
 // Returns a shuffled copy of a list (this method is called the Fisher-Yates shuffle).
 // It walks from the last place to the first and swaps each one with a random earlier place.
 function shuffle(list) {
-  const copy = list.slice(); // a copy, so data.js keeps its original order
+  const copy = list.slice(); // a copy, so the data file keeps its original order
   for (let i = copy.length - 1; i > 0; i--) {
     const randomIndex = Math.floor(Math.random() * (i + 1));
     const saved = copy[i];
@@ -239,6 +269,14 @@ function showLoading() {
   }, loadingTime);
 }
 
+// Puts the title together from its two halves, for example "The Cat" + "with a Letter".
+function makeTitleHalves(animal, item) {
+  return [
+    uiText.resultTitleTop.replace("{animal}", animal.name),
+    uiText.resultTitleBottom.replace("{item}", item.name),
+  ];
+}
+
 // Example: fillResult("cat", "letter") prepares "The Cat with a Letter".
 function fillResult(animalType, itemType) {
   resultAnimal = animalType;
@@ -247,9 +285,7 @@ function fillResult(animalType, itemType) {
   const animal = animals[animalType];
   const item = items[itemType];
 
-  const title = uiText.resultTitle
-    .replace("{animal}", animal.name)
-    .replace("{item}", item.name);
+  const title = makeTitleHalves(animal, item).join(" ");
   const pictureDescription = uiText.resultAlt
     .replace("{animal}", animal.name.toLowerCase())
     .replace("{item}", item.name.toLowerCase());
@@ -412,6 +448,12 @@ function showStory(picture) {
 
 // ---------- Buttons ----------
 
+document.getElementById("english-button").addEventListener("click", function () {
+  setLanguage("en");
+});
+document.getElementById("indonesian-button").addEventListener("click", function () {
+  setLanguage("id");
+});
 document.getElementById("start-form").addEventListener("submit", function (event) {
   event.preventDefault(); // a form normally reloads the page, and we don't want that
   startQuiz();
@@ -435,4 +477,4 @@ document.getElementById("retake-button").addEventListener("click", function () {
   showScreen("start-screen");
 });
 
-fillFixedText();
+setLanguage(findFirstLanguage());

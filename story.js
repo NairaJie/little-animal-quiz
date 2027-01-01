@@ -56,13 +56,10 @@ async function paintStory(animalType, itemType, greeting) {
   paintCard(pen);
 
   // Words above the animal
-  const title = uiText.resultTitle
-    .replace("{animal}", animal.name)
-    .replace("{item}", item.name);
   if (greeting !== "") {
     writeLine(pen, greeting, 292, 50, "500", "Fredoka", storyColors.text);
   }
-  writeTitle(pen, title);
+  writeTitle(pen, makeTitleHalves(animal, item));
 
   // The animal, the item and the paws, on top of a round background
   paintCircle(pen, storyCenter, 815, 300, background);
@@ -119,10 +116,9 @@ function writeLine(pen, text, y, size, weight, font, color) {
 }
 
 // Writes the title on two lines: "The Cat" and "with a Letter".
-function writeTitle(pen, title) {
-  const splitAt = title.indexOf(" with ");
-  writeLine(pen, title.slice(0, splitAt), 390, 84, "700", "Borel", storyColors.title);
-  writeLine(pen, title.slice(splitAt + 1), 484, 72, "700", "Borel", storyColors.title);
+function writeTitle(pen, halves) {
+  writeLine(pen, halves[0], 390, 84, "700", "Borel", storyColors.title);
+  writeLine(pen, halves[1], 484, 72, "700", "Borel", storyColors.title);
 }
 
 // The two colored labels, next to each other and together in the middle.

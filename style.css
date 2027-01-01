@@ -175,6 +175,37 @@ input:focus-visible {
   clip-path: inset(50%);
 }
 
+/* ---------- Language buttons ---------- */
+
+#language-buttons {
+  display: flex;
+  align-self: center;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: var(--soft-shadow);
+}
+
+#language-buttons button {
+  position: relative;
+  min-height: 30px;
+  padding: 2px 12px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.85rem;
+}
+
+/* The buttons look small, but this invisible edge keeps them easy to tap. */
+#language-buttons button::after {
+  content: "";
+  position: absolute;
+  inset: -9px 0;
+}
+
+/* The chosen language. */
+#language-buttons button[aria-pressed="true"] {
+  background: var(--butter);
+}
+
 /* ---------- Start and loading screens ---------- */
 
 /* Both sit in the middle of the page. 64px is the padding of main, top and bottom. */
@@ -187,6 +218,17 @@ input:focus-visible {
   min-height: calc(100vh - 64px);
   min-height: calc(100dvh - 64px); /* fits phones whose address bar slides away */
   text-align: center;
+}
+
+/* On short screens everything moves closer, so the Start button stays in view. */
+@media (max-height: 800px) {
+  #start-screen {
+    gap: 12px;
+  }
+
+  #start-screen #start-picture {
+    max-width: 280px;
+  }
 }
 
 /* Big candy-colored letters with a white edge. */
