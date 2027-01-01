@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which Little Animal Are You When You Love?</title>
+  <!-- Google Fonts: Fredoka for headings, Nunito for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    The site has four screens, and only one is visible at a time.
+    "hidden" hides a screen. script.js adds and removes it.
+    The empty elements are filled with text from data.js.
+    tabindex="-1" lets script.js move the keyboard focus to that text.
+  -->
+  <main>
+    <!-- Screen 1: Start -->
+    <section id="start-screen" class="screen">
+      <!-- The meadow with the four animals on top. Decoration only, so alt is empty. -->
+      <div id="start-picture">
+        <img class="meadow" src="assets/meadow.svg" alt="">
+        <div class="animal-row">
+          <img src="assets/capybara.svg" alt="">
+          <img src="assets/puppy.svg" alt="">
+          <img src="assets/cat.svg" alt="">
+          <img src="assets/hedgehog.svg" alt="">
+        </div>
+      </div>
+      <h1 id="start-title" tabindex="-1"></h1>
+      <p id="start-intro"></p>
+      <!-- A form, so pressing Enter in the name box also starts the quiz. -->
+      <form id="start-form">
+        <label id="name-label" for="name-input"></label>
+        <input id="name-input" type="text" maxlength="20" autocomplete="given-name">
+        <button id="start-button" type="submit"></button>
+      </form>
+    </section>
+
+    <!-- Screen 2: Quiz -->
+    <section id="quiz-screen" class="screen" hidden>
+      <p id="progress-text"></p>
+      <progress id="progress-bar" aria-labelledby="progress-text"></progress>
+      <!-- This box fades in with every new question. -->
+      <div id="question-box">
+        <h1 id="question-text" tabindex="-1"></h1>
+        <div id="answer-list" role="group" aria-labelledby="question-text"></div>
+      </div>
+      <button id="back-button" type="button"></button>
+    </section>
+
+    <!-- Screen 3: Loading -->
+    <section id="loading-screen" class="screen" hidden>
+      <div class="loading-hearts" aria-hidden="true">
+        <span class="heart"></span>
+        <span class="heart"></span>
+        <span class="heart"></span>
+      </div>
+      <p id="loading-text" tabindex="-1"></p>
+    </section>
+
+    <!-- Screen 4: Result -->
+    <section id="result-screen" class="screen" hidden>
+      <div class="result-card">
+        <p id="result-greeting"></p>
+        <h1 id="result-title" tabindex="-1"></h1>
+        <!--
+          Three images on top of each other: animal, item, paws.
+          Together they are one picture, and script.js describes it in aria-label.
+        -->
+        <div id="result-picture" role="img">
+          <img id="animal-image" alt="">
+          <img id="item-image" alt="">
+          <img id="paws-image" alt="">
+        </div>
+        <p id="result-nickname"></p>
+        <div class="labels">
+          <span id="result-attachment" class="label"></span>
+          <span id="result-love-language" class="label"></span>
+        </div>
+        <p id="result-about"></p>
+        <p id="result-item-text"></p>
+
+        <div>
+          <h2 id="strength-label"></h2>
+          <p id="result-strength"></p>
+        </div>
+        <div>
+          <h2 id="need-label"></h2>
+          <p id="result-need"></p>
+        </div>
+        <div>
+          <h2 id="feels-like-love-label"></h2>
+          <p id="result-feels-like-love"></p>
+        </div>
+
+        <div class="reminder">
+          <h2 id="reminder-label"></h2>
+          <p id="result-reminder"></p>
+        </div>
+      </div>
+
+      <div class="result-buttons">
+        <button id="share-button" type="button"></button>
+        <button id="retake-button" type="button"></button>
+      </div>
+      <!-- Invisible. Screen readers say this text out loud when it changes. -->
+      <p id="share-status" class="only-for-screen-readers" role="status"></p>
+      <p id="footer-note"></p>
+    </section>
+  </main>
+
+  <!-- script.js drops the confetti hearts in here. -->
+  <div id="confetti" aria-hidden="true"></div>
+
+  <!-- data.js comes first, because script.js uses what is inside it. -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

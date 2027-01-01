@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <g stroke="#4A3728" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(18 34) scale(0.88)">
+    <!-- Chain -->
+    <path d="M150 160c24-10 46 2 42 24s10 30 4 52" fill="none" stroke="#C9973F" stroke-width="5" stroke-dasharray="1 8"/>
+
+    <!-- Ring, crown and case -->
+    <circle cx="150" cy="158" r="8" fill="none"/>
+    <rect x="143" y="163" width="14" height="10" rx="3" fill="#E5B45A"/>
+    <circle cx="150" cy="204" r="35" fill="#F3CB78"/>
+    <circle cx="150" cy="204" r="25" fill="#FFF8EC" stroke-width="3"/>
+
+    <!-- Clock face -->
+    <path d="M150 184v3M150 221v3M130 204h3M167 204h3" fill="none" stroke-width="3"/>
+    <path d="M150 192v12l9 6" fill="none"/>
+    </g>
+  </g>
+</svg>

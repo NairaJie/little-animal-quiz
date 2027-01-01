@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <g stroke="#4A3728" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Shadow on the ground -->
+    <ellipse cx="150" cy="282" rx="82" ry="9" fill="#4A3728" fill-opacity="0.12" stroke="none"/>
+
+    <!-- Spikes behind the body and the head -->
+    <path d="M150 126L164 141L182 130L190 148L210 143L212 161L232 162L227 179L245 186L234 201L248 213L231 222L240 238L220 242L222 260L202 258L197 276L177 268L166 285L150 272L134 285L123 268L103 276L98 258L78 260L80 242L60 238L69 222L52 213L66 201L55 186L73 179L68 162L88 161L90 143L110 148L118 130L136 141z" fill="#9C745A"/>
+    <path d="M150 16L162 31L177 20L184 37L202 31L203 49L222 48L218 65L236 69L226 84L242 94L228 105L240 119L223 126L230 142L211 144L213 162L194 158L190 176L173 167L164 183L150 170L136 183L127 167L110 176L106 158L87 162L89 144L70 142L77 126L60 119L72 105L58 94L74 84L64 69L82 65L78 48L97 49L98 31L116 37L123 20L138 31z" fill="#9C745A"/>
+
+    <!-- Body, belly and feet -->
+    <path d="M150 140c-48 0-72 42-72 86 0 36 28 52 72 52s72-16 72-52c0-44-24-86-72-86z" fill="#F8E1C6"/>
+    <ellipse cx="150" cy="228" rx="46" ry="42" fill="#FFF3E0" stroke="none"/>
+    <ellipse cx="114" cy="274" rx="25" ry="12" fill="#EFC9A4"/>
+    <ellipse cx="186" cy="274" rx="25" ry="12" fill="#EFC9A4"/>
+
+    <!-- Ears, and a face shaped a little like a heart -->
+    <circle cx="96" cy="74" r="14" fill="#EFC9A4"/>
+    <circle cx="204" cy="74" r="14" fill="#EFC9A4"/>
+    <path d="M150 74c-14-20-58-16-62 28-3 40 26 62 62 62s65-22 62-62c-4-44-48-48-62-28z" fill="#F8E1C6"/>
+
+    <!-- Nose and a small, shy smile -->
+    <ellipse cx="150" cy="122" rx="10" ry="8" fill="#4A3728" stroke="none"/>
+    <path d="M143 139q7 6 14 0" fill="none"/>
+
+    <!-- Shy eyes, worried eyebrows and cheeks -->
+    <circle cx="122" cy="108" r="8" fill="#4A3728" stroke="none"/>
+    <circle cx="124.5" cy="105" r="2.6" fill="#FFFFFF" stroke="none"/>
+    <circle cx="178" cy="108" r="8" fill="#4A3728" stroke="none"/>
+    <circle cx="180.5" cy="105" r="2.6" fill="#FFFFFF" stroke="none"/>
+    <path d="M112 92q8-7 15-7M188 92q-8-7-15-7" fill="none" stroke-width="3"/>
+    <ellipse cx="106" cy="130" rx="11" ry="7" fill="#F4B6C2" stroke="none"/>
+    <ellipse cx="194" cy="130" rx="11" ry="7" fill="#F4B6C2" stroke="none"/>
+
+    <!-- Arms -->
+    <path d="M90 186c-10 16-8 34 14 40l10-20c-6-4-6-10-2-16z" fill="#F8E1C6"/>
+    <path d="M210 186c10 16 8 34-14 40l-10-20c6-4 6-10 2-16z" fill="#F8E1C6"/>
+
+    <!-- Paws: the same place in every animal, so every item fits -->
+    <ellipse cx="110" cy="220" rx="17" ry="14" fill="#EFC9A4"/>
+    <ellipse cx="190" cy="220" rx="17" ry="14" fill="#EFC9A4"/>
+    <path d="M113 221v7M121 219v6M187 221v7M179 219v6" fill="none" stroke-width="3"/>
+  </g>
+</svg>
