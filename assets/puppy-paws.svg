@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
-  <!-- Only the paws. They go on top of the item, so the animal really holds it. -->
-  <g stroke="#4A3728" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Paws: the same place in every animal, so every item fits -->
-    <ellipse cx="110" cy="220" rx="17" ry="14" fill="#FFF3E0"/>
-    <ellipse cx="190" cy="220" rx="17" ry="14" fill="#FFF3E0"/>
-    <path d="M113 221v7M121 219v6M187 221v7M179 219v6" fill="none" stroke-width="3"/>
-  </g>
-</svg>

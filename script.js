@@ -9,7 +9,7 @@ const fadeTime = 300; // how long a new question takes to fade in
 const copiedTime = 2000; // how long the share button says "Copied!"
 
 const confettiCount = 28;
-const confettiColors = ["#F4B6C2", "#A9BFA0", "#FBD38D", "#E59AAA"];
+const confettiColors = ["#FF9CC2", "#8FE0CF", "#FFD968", "#CFB9FF"];
 
 // The question IDs in the order the user sees them. Animal and item questions take turns.
 const quizOrder = [1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15, 8];
@@ -21,6 +21,9 @@ let currentIndex = 0; // place in quizOrder, starting from 0
 let chosenTypes = {}; // question ID -> chosen type, for example { 1: "cat", 9: "letter" }
 let shuffledAnswers = {}; // question ID -> its answers in shuffled order
 let isMoving = false; // true during the short highlight, so extra clicks are ignored
+
+let resultAnimal; // the animal and item of the result, such as "cat" and "letter"
+let resultItem;
 
 let copiedTimer; // the running countdown that changes "Copied!" back
 
@@ -155,6 +158,11 @@ function fillFixedText() {
   setText("need-label", uiText.needLabel);
   setText("feels-like-love-label", uiText.feelsLikeLoveLabel);
   setText("reminder-label", uiText.reminderLabel);
+  setText("story-button", uiText.storyButton);
+  setText("story-title", uiText.storyTitle);
+  setText("story-share-button", uiText.storyShareButton);
+  setText("story-download-link", uiText.storyDownloadButton);
+  setText("story-close-button", uiText.storyCloseButton);
   setText("share-button", uiText.shareButton);
   setText("retake-button", uiText.retakeButton);
   setText("footer-note", uiText.footerNote);
@@ -233,6 +241,9 @@ function showLoading() {
 
 // Example: fillResult("cat", "letter") prepares "The Cat with a Letter".
 function fillResult(animalType, itemType) {
+  resultAnimal = animalType;
+  resultItem = itemType;
+
   const animal = animals[animalType];
   const item = items[itemType];
 
@@ -247,9 +258,9 @@ function fillResult(animalType, itemType) {
   setText("result-title", title);
   document.getElementById("result-picture").setAttribute("aria-label", pictureDescription);
   // The file names in assets/ are the same as the type names.
-  document.getElementById("animal-image").src = "assets/" + animalType + ".svg";
-  document.getElementById("item-image").src = "assets/" + itemType + ".svg";
-  document.getElementById("paws-image").src = "assets/" + animalType + "-paws.svg";
+  document.getElementById("animal-image").src = "assets/" + animalType + ".webp";
+  document.getElementById("item-image").src = "assets/" + itemType + ".webp";
+  document.getElementById("paws-image").src = "assets/" + animalType + "-paws.webp";
 
   setText("result-nickname", animal.nickname);
   setText("result-attachment", animal.attachmentStyle);
@@ -352,6 +363,53 @@ function showCopied() {
   }, copiedTime);
 }
 
+// ---------- Picture for Instagram Stories ----------
+// story.js paints the picture. The code here opens the window that shows it.
+
+async function openStory() {
+  const button = document.getElementById("story-button");
+  button.disabled = true;
+  setText("story-button", uiText.storyMaking);
+
+  try {
+    const greetingLine = document.getElementById("result-greeting");
+    const greeting = greetingLine.hidden ? "" : greetingLine.textContent;
+    const picture = await paintStory(resultAnimal, resultItem, greeting);
+    showStory(picture);
+  } catch (error) {
+    // For example: browsers don't allow this when index.html is opened as a file.
+    window.alert(uiText.storyError);
+  }
+
+  button.disabled = false;
+  setText("story-button", uiText.storyButton);
+}
+
+// "picture" is a PNG file in the memory of the browser.
+function showStory(picture) {
+  const image = document.getElementById("story-image");
+  const downloadLink = document.getElementById("story-download-link");
+  const shareButton = document.getElementById("story-share-button");
+
+  URL.revokeObjectURL(image.src); // forget the previous picture
+  const address = URL.createObjectURL(picture); // a temporary address for the new one
+  image.src = address;
+  image.alt = document.getElementById("result-title").textContent;
+  downloadLink.href = address;
+
+  // Phones can send the picture straight to apps such as Instagram.
+  const file = new File([picture], downloadLink.download, { type: "image/png" });
+  const canShare = navigator.canShare && navigator.canShare({ files: [file] });
+  shareButton.hidden = !canShare;
+  shareButton.onclick = function () {
+    navigator.share({ files: [file] }).catch(function () {
+      // The user closed the share sheet. The download button is still there.
+    });
+  };
+
+  document.getElementById("story-window").showModal();
+}
+
 // ---------- Buttons ----------
 
 document.getElementById("start-form").addEventListener("submit", function (event) {
@@ -360,6 +418,15 @@ document.getElementById("start-form").addEventListener("submit", function (event
 });
 document.getElementById("back-button").addEventListener("click", goBack);
 document.getElementById("share-button").addEventListener("click", shareResult);
+document.getElementById("story-button").addEventListener("click", openStory);
+document.getElementById("story-close-button").addEventListener("click", function () {
+  document.getElementById("story-window").close();
+});
+
+// Also runs when the user closes the window with the Escape key.
+document.getElementById("story-window").addEventListener("close", function () {
+  document.getElementById("story-button").focus();
+});
 
 // Start clears the old answers and shuffles again, so this only has to show the start screen.
 document.getElementById("retake-button").addEventListener("click", function () {

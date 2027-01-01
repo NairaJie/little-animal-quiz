@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" width="360" height="420">
+  <!-- A small tile. The browser repeats it over the whole background. -->
+  <path d="M37.3 47.3L42.7 53.8L51.3 53.5L46.7 60.7L49.7 68.7L41.4 66.6L34.7 71.9L34.1 63.4L27.1 58.6L35.0 55.5z" fill="#FFC4DD" stroke="none"/>
+  <path d="M320.8 140.4L322.1 146.8L328.0 149.7L322.3 152.9L321.4 159.4L316.6 155.0L310.1 156.2L312.8 150.2L309.7 144.4L316.2 145.1z" fill="#FFC4DD" stroke="none"/>
+  <path d="M31.3 321.1L33.3 326.6L38.9 328.4L34.2 332.1L34.2 337.9L29.3 334.6L23.7 336.5L25.4 330.8L21.9 326.1L27.8 325.9z" fill="#FFF0A0" stroke="none"/>
+  <path d="M328.1 346.1L333.4 353.6L342.6 353.9L337.2 361.3L339.7 370.1L331.0 367.2L323.4 372.4L323.5 363.2L316.2 357.6L324.9 354.8z" fill="#FFC4DD" stroke="none"/>
+  <path d="M338 28Q339.92 38.08 350 40Q339.92 41.92 338 52Q336.08 41.92 326 40Q336.08 38.08 338 28z" fill="#FFFFFF" stroke="none"/>
+  <path d="M22 188Q23.92 198.08 34 200Q23.92 201.92 22 212Q20.08 201.92 10 200Q20.08 198.08 22 188z" fill="#FFFFFF" stroke="none"/>
+  <path d="M300 261Q301.44 268.56 309 270Q301.44 271.44 300 279Q298.56 271.44 291 270Q298.56 268.56 300 261z" fill="#FFFFFF" stroke="none"/>
+  <path transform="translate(330 225) scale(0.9)" d="M0 9C-16-1-9-12-3-9Q-1-8 0-5Q1-8 3-9C9-12 16-1 0 9z" fill="#FFC4DD" stroke="none"/>
+  <path d="M150 390Q151.6 398.4 160 400Q151.6 401.6 150 410Q148.4 401.6 140 400Q148.4 398.4 150 390z" fill="#FFFFFF" stroke="none"/>
+</svg>

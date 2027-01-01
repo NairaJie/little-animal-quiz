@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Which Little Animal Are You When You Love?</title>
-  <!-- Google Fonts: Fredoka for headings, Nunito for body text -->
+  <!-- Google Fonts: Borel for titles, Fredoka for buttons and small headings, Delius for body text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Borel&family=Fredoka:wght@500;600&family=Delius&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,12 +22,12 @@
     <section id="start-screen" class="screen">
       <!-- The meadow with the four animals on top. Decoration only, so alt is empty. -->
       <div id="start-picture">
-        <img class="meadow" src="assets/meadow.svg" alt="">
+        <img class="meadow" src="assets/meadow.webp" alt="">
         <div class="animal-row">
-          <img src="assets/capybara.svg" alt="">
-          <img src="assets/puppy.svg" alt="">
-          <img src="assets/cat.svg" alt="">
-          <img src="assets/hedgehog.svg" alt="">
+          <img src="assets/capybara.webp" alt="">
+          <img src="assets/puppy.webp" alt="">
+          <img src="assets/cat.webp" alt="">
+          <img src="assets/hedgehog.webp" alt="">
         </div>
       </div>
       <h1 id="start-title" tabindex="-1"></h1>
@@ -42,14 +42,16 @@
 
     <!-- Screen 2: Quiz -->
     <section id="quiz-screen" class="screen" hidden>
-      <p id="progress-text"></p>
-      <progress id="progress-bar" aria-labelledby="progress-text"></progress>
-      <!-- This box fades in with every new question. -->
-      <div id="question-box">
-        <h1 id="question-text" tabindex="-1"></h1>
-        <div id="answer-list" role="group" aria-labelledby="question-text"></div>
+      <div class="quiz-card">
+        <p id="progress-text"></p>
+        <progress id="progress-bar" aria-labelledby="progress-text"></progress>
+        <!-- This box fades in with every new question. -->
+        <div id="question-box">
+          <h1 id="question-text" tabindex="-1"></h1>
+          <div id="answer-list" role="group" aria-labelledby="question-text"></div>
+        </div>
+        <button id="back-button" type="button"></button>
       </div>
-      <button id="back-button" type="button"></button>
     </section>
 
     <!-- Screen 3: Loading -->
@@ -104,6 +106,7 @@
       </div>
 
       <div class="result-buttons">
+        <button id="story-button" type="button"></button>
         <button id="share-button" type="button"></button>
         <button id="retake-button" type="button"></button>
       </div>
@@ -113,11 +116,23 @@
     </section>
   </main>
 
+  <!-- This window opens on top of the page when the Stories picture is ready. -->
+  <dialog id="story-window" aria-labelledby="story-title">
+    <h2 id="story-title"></h2>
+    <img id="story-image" alt="">
+    <div class="story-buttons">
+      <button id="story-share-button" type="button"></button>
+      <a id="story-download-link" class="button" download="my-little-animal.png"></a>
+      <button id="story-close-button" type="button"></button>
+    </div>
+  </dialog>
+
   <!-- script.js drops the confetti hearts in here. -->
   <div id="confetti" aria-hidden="true"></div>
 
-  <!-- data.js comes first, because script.js uses what is inside it. -->
+  <!-- The order matters: script.js uses what is inside the two files before it. -->
   <script src="data.js"></script>
+  <script src="story.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
